@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3 IDIOTS｜三個傻瓜 電影介紹互動網站</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka, Caveat, Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* Custom Typography & Bollywood Ruled Notebook Styling */
+    body {
+      background-color: #FFF5D8;
+      background-image:
+        linear-gradient(to right, rgba(233, 139, 50, 0.14) 1px, transparent 1px),
+        repeating-linear-gradient(to bottom, transparent 0px, transparent 31px, rgba(51, 39, 25, 0.09) 32px);
+      background-size: 80px 100%, 100% 32px;
+      color: #332719;
+      font-family: 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .font-poster {
+      font-family: 'Fredoka', 'Noto Sans TC', sans-serif;
+    }
+
+    .font-hand {
+      font-family: 'Caveat', 'Noto Sans TC', cursive;
+    }
+
+    /* Tactile Neo-Brutalist Retro Borders & Shadows */
+    .border-3 {
+      border-width: 3px;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(4deg); }
+    }
+
+    .animate-float-slow {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+
+    @keyframes flyAcross {
+      0% { transform: translate(-10vw, 0) rotate(-8deg); opacity: 0; }
+      15% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { transform: translate(110vw, -22vh) rotate(-14deg); opacity: 0; }
+    }
+
+    .paper-plane-fly {
+      animation: flyAcross 2.2s ease-in-out forwards;
+    }
+
+    @keyframes bounceQuote {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      25% { transform: scale(1.1) rotate(-2deg); }
+      50% { transform: scale(0.96) rotate(2deg); }
+      75% { transform: scale(1.04) rotate(-1deg); }
+    }
+
+    .animate-bounce-quote {
+      animation: bounceQuote 0.6s ease-out;
+    }
+
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); }
+      30% { transform: scale(1.25); }
+      60% { transform: scale(0.92); }
+    }
+
+    .animate-heartbeat {
+      animation: heartBeat 0.45s ease-out;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-float-slow,
+      .paper-plane-fly,
+      .animate-bounce-quote,
+      .animate-heartbeat {
+        animation: none !important;
+      }
+      html {
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="selection:bg-[#E98B32] selection:text-[#FFF5D8] relative">
+
+  <!-- Top Wooden Ruler Scroll Progress Bar -->
+  <div id="scroll-progress" class="fixed top-0 left-0 h-1.5 bg-gradient-to-r from-[#E98B32] via-[#79A947] to-[#3B82F6] z-50 border-b border-[#332719]" style="width: 0%;" aria-hidden="true"></div>
+
+  <!-- Custom Decorative Cursor Follower (Desktop Only) -->
+  <div id="custom-cursor" class="hidden lg:flex fixed pointer-events-none z-50 w-8 h-8 rounded-full border-2 border-[#332719] bg-[#F5D85E]/40 items-center justify-center shadow-sm transition-transform duration-150 ease-out" style="left: -100px; top: -100px; transform: translate(-50%, -50%);" aria-hidden="true">
+    <span class="text-[10px] font-bold text-[#332719]">★</span>
+  </div>
+
+  <!-- Flying Paper Airplanes Container -->
+  <div id="airplane-layer" class="fixed inset-0 pointer-events-none overflow-hidden z-40" aria-hidden="true"></div>
+
+  <!-- =====================================================================
+       1. FIXED NAVIGATION BAR
+  ====================================================================== -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-transparent py-4">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#home" class="group flex items-center gap-2.5 focus:outline-none rounded-lg" aria-label="3 IDIOTS 回到首頁">
+        <div class="bg-[#F5D85E] border-3 border-[#332719] px-3 py-1 rounded-xl shadow-[3px_3px_0_#332719] group-hover:-rotate-2 transition-transform">
+          <span class="font-poster font-bold text-xl sm:text-2xl tracking-wider text-[#332719]">3 IDIOTS</span>
+        </div>
+        <span class="hidden sm:inline-block font-bold text-sm bg-[#79A947] text-[#FFF5D8] px-2.5 py-0.5 rounded-full border-2 border-[#332719]">
+          三個傻瓜
+        </span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav id="desktop-nav" class="hidden md:flex items-center gap-1 lg:gap-2" aria-label="主導覽列">
+        <a href="#home" data-nav="home" class="nav-link px-3.5 py-2 rounded-xl font-poster font-semibold text-sm tracking-wide transition-all bg-[#332719] text-[#F5D85E] shadow-[2px_2px_0_#E98B32]">
+          HOME <span class="ml-1 text-xs opacity-80 font-normal hidden lg:inline">首頁</span>
+        </a>
+        <a href="#story" data-nav="story" class="nav-link px-3.5 py-2 rounded-xl font-poster font-semibold text-sm tracking-wide transition-all text-[#332719] hover:bg-[#F5D85E]/60">
+          STORY <span class="ml-1 text-xs opacity-80 font-normal hidden lg:inline">劇情</span>
+        </a>
+        <a href="#cast" data-nav="cast" class="nav-link px-3.5 py-2 rounded-xl font-poster font-semibold text-sm tracking-wide transition-all text-[#332719] hover:bg-[#F5D85E]/60">
+          CAST <span class="ml-1 text-xs opacity-80 font-normal hidden lg:inline">演員</span>
+        </a>
+        <a href="#gallery" data-nav="gallery" class="nav-link px-3.5 py-2 rounded-xl font-poster font-semibold text-sm tracking-wide transition-all text-[#332719] hover:bg-[#F5D85E]/60">
+          GALLERY <span class="ml-1 text-xs opacity-80 font-normal hidden lg:inline">圖庫</span>
+        </a>
+        <a href="#trailer" data-nav="trailer" class="nav-link px-3.5 py-2 rounded-xl font-poster font-semibold text-sm tracking-wide transition-all text-[#332719] hover:bg-[#F5D85E]/60">
+          TRAILER <span class="ml-1 text-xs opacity-80 font-normal hidden lg:inline">預告</span>
+        </a>
+        <a href="#movie-info" data-nav="movie-info" class="nav-link px-3.5 py-2 rounded-xl font-poster font-semibold text-sm tracking-wide transition-all text-[#332719] hover:bg-[#F5D85E]/60">
+          MOVIE INFO <span class="ml-1 text-xs opacity-80 font-normal hidden lg:inline">資訊</span>
+        </a>
+      </nav>
+
+      <!-- Mobile Hamburger -->
+      <button id="mobile-menu-btn" type="button" class="md:hidden p-2.5 rounded-xl bg-[#F5D85E] border-2 border-[#332719] shadow-[3px_3px_0_#332719]" aria-label="開啟導覽選單" aria-expanded="false">
+        <svg id="icon-menu" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden bg-[#FFF5D8] border-b-4 border-[#332719] px-4 py-4 space-y-2">
+      <a href="#home" class="mobile-nav-link block px-4 py-3 rounded-xl font-poster font-bold bg-[#F5D85E] border-2 border-[#332719]">HOME — 首頁</a>
+      <a href="#story" class="mobile-nav-link block px-4 py-3 rounded-xl font-poster font-bold hover:bg-[#F5D85E]/40">STORY — 劇情</a>
+      <a href="#cast" class="mobile-nav-link block px-4 py-3 rounded-xl font-poster font-bold hover:bg-[#F5D85E]/40">CAST — 演員</a>
+      <a href="#gallery" class="mobile-nav-link block px-4 py-3 rounded-xl font-poster font-bold hover:bg-[#F5D85E]/40">GALLERY — 圖庫</a>
+      <a href="#trailer" class="mobile-nav-link block px-4 py-3 rounded-xl font-poster font-bold hover:bg-[#F5D85E]/40">TRAILER — 預告</a>
+      <a href="#movie-info" class="mobile-nav-link block px-4 py-3 rounded-xl font-poster font-bold hover:bg-[#F5D85E]/40">MOVIE INFO — 資訊</a>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       2. HOME | HERO SECTION
+  ====================================================================== -->
+  <section id="home" class="relative min-h-screen pt-24 pb-16 flex items-center justify-center overflow-hidden border-b-4 border-[#332719]" style="background: radial-gradient(circle at 50% 42%, #F5D85E 0%, #F2C94C 55%, #E98B32 100%);">
+    <!-- Notebook Ruled Lines -->
+    <div class="absolute inset-0 pointer-events-none opacity-35" style="background-image: repeating-linear-gradient(to bottom, transparent 0px, transparent 35px, #332719 36px);" aria-hidden="true"></div>
+
+    <!-- Parallax Hand-Drawn Doodles -->
+    <div id="hero-doodles" class="absolute inset-0 pointer-events-none overflow-hidden transition-transform duration-200 ease-out" aria-hidden="true">
+      <span class="font-hand text-3xl sm:text-5xl font-bold text-[#332719]/25 absolute top-24 left-6 sm:left-16 -rotate-12 animate-float-slow">F = m · a</span>
+      <span class="font-hand text-3xl sm:text-5xl font-bold text-[#332719]/25 absolute top-28 right-8 sm:right-20 rotate-12 animate-float-slow">Aal Izz Well!</span>
+      <span class="font-hand text-2xl sm:text-4xl font-bold text-[#332719]/25 absolute bottom-32 left-8 sm:left-24 rotate-6">E = mc²</span>
+      <span class="font-hand text-2xl sm:text-4xl font-bold text-[#332719]/25 absolute bottom-28 right-8 sm:right-24 -rotate-6">CHASE EXCELLENCE!</span>
+      <svg class="w-16 h-16 text-[#332719]/20 absolute top-1/3 left-8 animate-float-slow" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3">
+        <circle cx="32" cy="32" r="14" />
+        <path d="M32 6v8M32 50v8M6 32h8M50 32h8M14 14l6 6M44 44l6 6M50 14l-6 6M20 44l-6 6" stroke-linecap="round" />
+      </svg>
+      <svg class="w-14 h-14 text-[#332719]/25 absolute top-1/4 right-14" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3">
+        <polygon points="32,6 39,24 58,24 43,36 48,55 32,44 16,55 21,36 6,24 25,24" stroke-linejoin="round" />
+      </svg>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
+        <!-- Left Typography -->
+        <div class="lg:col-span-6 text-center lg:text-left space-y-5">
+          <div class="inline-flex items-center gap-2 bg-[#332719] text-[#F5D85E] px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold tracking-widest uppercase shadow-[3px_3px_0_#FFF5D8]">
+            <span>🎬 A RAJKUMAR HIRANI FILM • 2009 CLASSIC</span>
+          </div>
+
+          <h1 class="font-poster font-black text-6xl sm:text-7xl md:text-8xl tracking-tight text-[#332719] leading-none select-none" style="text-shadow: 5px 5px 0px #FFF5D8;">
+            3 IDIOTS
+          </h1>
+
+          <div class="space-y-2">
+            <p class="font-poster font-bold text-lg sm:text-2xl text-[#332719] tracking-wide">
+              DON'T BE A FOOL TO FOLLOW THE RULES.
+            </p>
+            <div class="inline-block bg-[#FFF5D8] border-3 border-[#332719] px-4 py-1.5 rounded-2xl shadow-[4px_4px_0_#332719] -rotate-1">
+              <p class="font-black text-xl sm:text-2xl text-[#E98B32]">「別讓分數，決定你的人生。」</p>
+            </div>
+          </div>
+
+          <p class="text-base sm:text-lg font-medium text-[#332719]/90 max-w-xl mx-auto lg:mx-0 leading-relaxed bg-[#FFF5D8]/70 p-4 rounded-2xl border-2 border-[#332719]/30">
+            三個性格截然不同的大學生，在充滿競爭的校園中相遇。他們用友情、勇氣與獨立思考，挑戰傳統教育制度，尋找真正屬於自己的人生道路。
+          </p>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+            <a href="#story" class="px-7 py-3.5 bg-[#332719] text-[#F5D85E] font-poster font-bold text-lg rounded-2xl border-3 border-[#332719] shadow-[5px_5px_0_#FFF5D8] hover:-translate-y-1 transition-all flex items-center gap-2">
+              <span>🧭 EXPLORE STORY 探索故事</span>
+            </a>
+            <a href="#trailer" class="px-6 py-3.5 bg-[#FFF5D8] text-[#332719] font-poster font-bold text-lg rounded-2xl border-3 border-[#332719] shadow-[5px_5px_0_#332719] hover:-translate-y-1 transition-all flex items-center gap-2">
+              <span>▶ WATCH TRAILER</span>
+            </a>
+            <button id="launch-plane-btn" type="button" class="px-5 py-3.5 bg-[#79A947] text-[#FFF5D8] font-poster font-bold text-base rounded-2xl border-3 border-[#332719] shadow-[5px_5px_0_#332719] hover:-translate-y-1 transition-all flex items-center gap-2">
+              <span>✈️ 射出紙飛機</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Official Poster Frame -->
+        <div id="hero-poster-card" class="lg:col-span-6 flex flex-col items-center relative transition-transform duration-150 ease-out">
+          <input id="poster-upload-input" type="file" accept="image/*" class="hidden" aria-label="上傳自訂電影海報圖片" />
+
+          <div class="hidden sm:flex items-center gap-1.5 mb-2 self-end mr-6 -rotate-3 bg-[#FFF5D8] border-2 border-[#332719] px-3 py-1 rounded-full shadow-[3px_3px_0_#332719]" aria-hidden="true">
+            <span class="font-hand text-lg font-bold text-[#E98B32]">Official 2009 Poster!</span>
+            <span class="text-sm">↙</span>
+          </div>
+
+          <div class="relative w-full max-w-md bg-[#FFF5D8] border-4 border-[#332719] rounded-3xl p-4 sm:p-5 shadow-[12px_12px_0_#332719] rotate-1">
+            <!-- Pushpins -->
+            <div class="absolute -top-3.5 left-8 w-6 h-6 rounded-full bg-[#EF4444] border-3 border-[#332719] shadow-[2px_2px_0_#332719] z-20" aria-hidden="true"></div>
+            <div class="absolute -top-3.5 right-8 w-6 h-6 rounded-full bg-[#3B82F6] border-3 border-[#332719] shadow-[2px_2px_0_#332719] z-20" aria-hidden="true"></div>
+
+            <!-- Top Stamp & Custom Upload -->
+            <div class="flex items-center justify-between border-b-2 border-dashed border-[#332719] pb-2 mb-3 text-xs font-bold tracking-wider">
+              <span>ADMISSIONS OPEN • DEC 25</span>
+              <button id="change-poster-btn" type="button" class="bg-[#E98B32] hover:bg-[#332719] text-[#FFF5D8] px-2.5 py-0.5 rounded transition-colors flex items-center gap-1 cursor-pointer">
+                <span>📷 更換本地海報</span>
+              </button>
+            </div>
+
+            <!-- Poster Image with Automatic Inline SVG Fallback -->
+            <div class="relative rounded-2xl overflow-hidden border-3 border-[#332719] bg-[#F5D85E] aspect-[2/3] max-h-[460px] mx-auto">
+              <img id="hero-poster-img" src="CEEVM91bhNX2GxCZsQuz764JPgp_2.jpg" alt="3 IDIOTS（三個傻瓜）官方電影海報" class="w-full h-full object-cover object-top transition-transform duration-500 hover:scale-105" />
+              <div id="hero-poster-fallback" class="hidden w-full h-full flex flex-col justify-between bg-[#F5D85E]">
+                <!-- Inline Tribute Poster SVG when offline/missing local file -->
+                <svg viewBox="0 0 600 680" class="w-full flex-1 object-cover" aria-hidden="true">
+                  <text x="300" y="95" text-anchor="middle" font-size="68" font-weight="900" fill="#332719" font-family="monospace">3 IDIOTS</text>
+                  <text x="300" y="132" text-anchor="middle" font-size="18" font-weight="700" fill="#332719">AAL IZZ WELL • CHASE EXCELLENCE</text>
+                  <g transform="translate(140, 390)">
+                    <rect x="-26" y="-58" width="52" height="62" rx="14" fill="#EF4444" stroke="#332719" stroke-width="4" />
+                    <circle cx="0" cy="-78" r="24" fill="#E5B289" stroke="#332719" stroke-width="4" />
+                    <path d="M-44 10 C-44 -4, -4 -4, 0 12 C4 -4, 44 -4, 44 10 C46 38, 34 52, 0 50 C-34 52, -46 38, -44 10 Z" fill="#E53E3E" stroke="#332719" stroke-width="4" />
+                  </g>
+                  <g transform="translate(300, 390)">
+                    <rect x="-26" y="-58" width="52" height="62" rx="14" fill="#63B3ED" stroke="#332719" stroke-width="4" />
+                    <circle cx="0" cy="-78" r="24" fill="#E5B289" stroke="#332719" stroke-width="4" />
+                    <path d="M-44 10 C-44 -4, -4 -4, 0 12 C4 -4, 44 -4, 44 10 C46 38, 34 52, 0 50 C-34 52, -46 38, -44 10 Z" fill="#3182CE" stroke="#332719" stroke-width="4" />
+                  </g>
+                  <g transform="translate(460, 390)">
+                    <rect x="-26" y="-58" width="52" height="62" rx="14" fill="#9AE6B4" stroke="#332719" stroke-width="4" />
+                    <circle cx="0" cy="-78" r="24" fill="#E5B289" stroke="#332719" stroke-width="4" />
+                    <path d="M-44 10 C-44 -4, -4 -4, 0 12 C4 -4, 44 -4, 44 10 C46 38, 34 52, 0 50 C-34 52, -46 38, -44 10 Z" fill="#48BB78" stroke="#332719" stroke-width="4" />
+                  </g>
+                </svg>
+                <div class="bg-[#332719] text-[#F5D85E] text-[11px] px-3 py-2 text-center font-bold">
+                  致敬插畫預覽 • 點擊右上「更換本地海報」可載入您的海報檔
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-3 flex items-center justify-between text-xs sm:text-sm font-bold">
+              <span>FARHAN • RANCHO • RAJU</span>
+              <span class="font-hand text-xl text-[#E98B32]">Aal Izz Well!</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scroll Prompt -->
+      <div class="mt-10 flex justify-center">
+        <a href="#story" class="flex flex-col items-center gap-1 text-[#332719] font-poster font-bold text-xs tracking-widest uppercase hover:opacity-75">
+          <span>SCROLL TO BEGIN</span>
+          <div class="w-8 h-8 rounded-full bg-[#FFF5D8] border-2 border-[#332719] flex items-center justify-center shadow-[2px_2px_0_#332719] animate-bounce">
+            ↓
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       3. STORY | 電影劇情介紹與時間軸
+  ====================================================================== -->
+  <section id="story" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+      <span class="inline-block bg-[#E98B32] text-[#FFF5D8] font-poster font-bold text-xs tracking-widest px-4 py-1 rounded-full border-2 border-[#332719] shadow-[2px_2px_0_#332719]">
+        CHAPTER 01 • SYNOPSIS
+      </span>
+      <h2 class="font-poster font-black text-4xl sm:text-6xl text-[#332719] tracking-tight">THE STORY</h2>
+      <p class="font-poster font-bold text-lg sm:text-xl text-[#79A947]">
+        A JOURNEY OF FRIENDSHIP, DREAMS AND COURAGE.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mb-16">
+      <!-- Synopsis Notebook Card -->
+      <div class="lg:col-span-7 bg-[#FFF5D8] border-4 border-[#332719] rounded-3xl p-6 sm:p-10 shadow-[8px_8px_0_#332719] relative">
+        <div class="hidden sm:block absolute top-0 bottom-0 left-12 w-0.5 bg-[#E98B32]/50" aria-hidden="true"></div>
+        <div class="sm:pl-8 space-y-5 text-base sm:text-lg leading-relaxed">
+          <h3 class="font-black text-2xl sm:text-3xl text-[#332719]">📖 帝國理工學院的三個「異類」</h3>
+          <p>
+            故事圍繞著三位在印度工程學院（ICE）就讀的大學生<strong>藍丘（Rancho）</strong>、<strong>法罕（Farhan）</strong>與<strong>拉加（Raju）</strong>展開。
+          </p>
+          <p>
+            藍丘是一個不受傳統思維束縛、熱愛探索知識的人。他不認同只為考試與分數而學習的教育方式，總是用不同角度思考問題。法罕熱愛攝影，卻因家庭期待而選擇工程系；拉加則背負家庭經濟壓力，希望透過學業改變命運。
+          </p>
+          <p>
+            三個人在大學相遇，經歷友情、愛情、競爭與挫折，也逐漸理解人生真正重要的事情。多年後，兩位好友踏上尋找藍丘的旅程，重新揭開當年校園生活的回憶與秘密。
+          </p>
+
+          <!-- Themes -->
+          <div class="pt-4 border-t-2 border-dashed border-[#332719]/30">
+            <p class="text-xs font-bold uppercase tracking-wider text-[#332719]/70 mb-3">CORE THEMES • 故事核心主題</p>
+            <div class="flex flex-wrap gap-2.5">
+              <span class="px-3.5 py-1.5 rounded-xl font-bold text-sm text-[#FFF5D8] bg-[#E98B32] border-2 border-[#332719]">友情與陪伴</span>
+              <span class="px-3.5 py-1.5 rounded-xl font-bold text-sm text-[#FFF5D8] bg-[#332719] border-2 border-[#332719]">教育與競爭</span>
+              <span class="px-3.5 py-1.5 rounded-xl font-bold text-sm text-[#FFF5D8] bg-[#79A947] border-2 border-[#332719]">自我探索</span>
+              <span class="px-3.5 py-1.5 rounded-xl font-bold text-sm text-[#FFF5D8] bg-[#D94E34] border-2 border-[#332719]">勇敢追夢</span>
+              <span class="px-3.5 py-1.5 rounded-xl font-bold text-sm text-[#FFF5D8] bg-[#2B6CB0] border-2 border-[#332719]">獨立思考</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Campus Board & Spoiler Control -->
+      <div class="lg:col-span-5 space-y-6">
+        <div class="bg-[#F5D85E] border-4 border-[#332719] rounded-3xl p-5 shadow-[8px_8px_0_#332719] -rotate-1">
+          <div class="rounded-2xl overflow-hidden border-3 border-[#332719] bg-[#332719]">
+            <svg viewBox="0 0 400 250" class="w-full h-auto" aria-hidden="true">
+              <rect x="24" y="24" width="352" height="202" rx="12" fill="#332719" stroke="#FFF5D8" stroke-width="3" />
+              <text x="200" y="75" text-anchor="middle" fill="#F5D85E" font-size="22" font-weight="bold" font-family="monospace">ICE HOSTEL • ROOM 302</text>
+              <text x="80" y="120" fill="#FFF5D8" font-size="16" font-family="monospace">F = m · a</text>
+              <text x="235" y="125" fill="#79A947" font-size="16" font-family="monospace">E = mc²</text>
+              <text x="115" y="170" fill="#E98B32" font-size="20" font-weight="bold" font-family="monospace">ALL IS WELL ♡</text>
+            </svg>
+          </div>
+          <div class="mt-4 flex items-center justify-between">
+            <div>
+              <p class="font-poster font-bold text-lg">IMPERIAL COLLEGE OF ENGINEERING</p>
+              <p class="text-sm font-medium">友情、勇氣與獨立思考的起點</p>
+            </div>
+            <span class="font-hand text-2xl font-bold bg-[#FFF5D8] px-3 py-1 rounded-xl border-2 border-[#332719]">Room 302</span>
+          </div>
+        </div>
+
+        <!-- Spoiler Toggle Box -->
+        <div class="bg-[#FFF5D8] border-3 border-[#332719] rounded-2xl p-5 shadow-[5px_5px_0_#332719] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div>
+            <p class="font-bold text-base">🛡️ 劇情結局防雷保護</p>
+            <p id="spoiler-status-text" class="text-xs text-[#332719]/80 mt-0.5">重要結局已隱藏，點擊右側按鈕解鎖</p>
+          </div>
+          <button id="toggle-spoiler-btn" type="button" class="px-4 py-2 rounded-xl font-bold text-sm border-2 border-[#332719] shadow-[3px_3px_0_#332719] bg-[#79A947] text-[#FFF5D8] transition-colors shrink-0">
+            SPOILER 顯示結局
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive Classroom Mini-Game: "What is a Machine?" -->
+    <div class="mb-20 bg-[#F5D85E] border-4 border-[#332719] rounded-3xl p-6 sm:p-8 shadow-[8px_8px_0_#332719]">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b-3 border-dashed border-[#332719]/40 pb-4 mb-6">
+        <div>
+          <span class="inline-block bg-[#332719] text-[#F5D85E] font-poster font-bold text-xs px-3 py-1 rounded-full mb-1">
+            INTERACTIVE CLASSROOM CHALLENGE • 課堂隨堂考
+          </span>
+          <h3 class="font-black text-2xl sm:text-3xl text-[#332719]">
+            教授問：「什麼是機器（Machine）？」你會怎麼回答？
+          </h3>
+        </div>
+        <button id="quiz-reset-btn" type="button" class="hidden self-start md:self-auto px-4 py-1.5 rounded-xl bg-[#FFF5D8] border-2 border-[#332719] text-xs font-bold hover:bg-[#E98B32] hover:text-[#FFF5D8] transition-colors">
+          重新作答 ↺
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <button type="button" data-quiz="chatur" class="quiz-option text-left p-5 rounded-2xl border-3 border-[#332719] bg-[#FFF5D8] hover:bg-[#FFF5D8]/80 transition-all">
+          <span class="font-poster font-bold text-xs text-[#5B21B6]">OPTION A • 教科書標準版</span>
+          <p class="font-bold text-base sm:text-lg mt-1">
+            「機器是任何能減少人類勞動力的組合裝置，包含齒輪、連桿與動力傳導系統……」
+          </p>
+        </button>
+
+        <button type="button" data-quiz="rancho" class="quiz-option text-left p-5 rounded-2xl border-3 border-[#332719] bg-[#FFF5D8] hover:bg-[#FFF5D8]/80 transition-all">
+          <span class="font-poster font-bold text-xs text-[#79A947]">OPTION B • 白話生活版</span>
+          <p class="font-bold text-base sm:text-lg mt-1">
+            「任何能讓人類工作變得更輕鬆、省力的東西都是機器！就連褲子上的拉鏈也是！」
+          </p>
+        </button>
+      </div>
+
+      <div id="quiz-feedback" class="hidden mt-5 bg-[#FFF5D8] border-3 border-[#332719] rounded-2xl p-4 sm:p-5 flex items-start gap-3">
+        <span id="quiz-feedback-icon" class="text-2xl">💡</span>
+        <div>
+          <p id="quiz-feedback-title" class="font-black text-base sm:text-lg text-[#332719]"></p>
+          <p id="quiz-feedback-sub" class="text-xs sm:text-sm text-[#332719]/80 mt-1"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dynamic 6-Step Story Timeline -->
+    <div>
+      <div class="text-center mb-10">
+        <h3 class="font-poster font-black text-2xl sm:text-3xl text-[#332719]">STORY TIMELINE • 故事動態時間軸</h3>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="bg-[#FFF5D8] border-3 border-[#332719] rounded-2xl p-6 shadow-[6px_6px_0_#332719] hover:-translate-y-1 transition-transform">
+          <div class="flex items-center justify-between mb-3">
+            <span class="font-poster font-black text-2xl bg-[#F5D85E] px-3 py-0.5 rounded-xl border-2 border-[#332719]">#01</span>
+            <span class="text-2xl">⚙️</span>
+          </div>
+          <h4 class="font-black text-xl text-[#332719]">初入校園</h4>
+          <p class="font-poster text-xs font-bold text-[#E98B32] tracking-wider mb-3">ENTERING ICE CAMPUS</p>
+          <p class="text-sm sm:text-base text-[#332719]/90 leading-relaxed">全印度頂尖的帝國理工學院（ICE）迎來新生，嚴苛的維魯校長（Virus）以「杜鵑鳥」理論宣告這是一場殘酷的生存競賽。</p>
+        </div>
+
+        <div class="bg-[#FFF5D8] border-3 border-[#332719] rounded-2xl p-6 shadow-[6px_6px_0_#332719] hover:-translate-y-1 transition-transform">
+          <div class="flex items-center justify-between mb-3">
+            <span class="font-poster font-black text-2xl bg-[#F5D85E] px-3 py-0.5 rounded-xl border-2 border-[#332719]">#02</span>
+            <span class="text-2xl">📸</span>
+          </div>
+          <h4 class="font-black text-xl text-[#332719]">三人相遇</h4>
+          <p class="font-poster text-xs font-bold text-[#E98B32] tracking-wider mb-3">THREE ROOMMATES UNITE</p>
+          <p class="text-sm sm:text-base text-[#332719]/90 leading-relaxed">熱愛攝影卻被迫讀工程的法罕、背負全家生計壓力的拉加，與不按牌理出牌的天才藍丘成為室友，展開笑淚交織的宿舍生活。</p>
+        </div>
+
+        <div class="bg-[#FFF5D8] border-3 border-[#332719] rounded-2xl p-6 shadow-[6px_6px_0_#332719] hover:-translate-y-1 transition-transform">
+          <div class="flex items-center justify-between mb-3">
+            <span class="font-poster font-black text-2xl bg-[#F5D85E] px-3 py-0.5 rounded-xl border-2 border-[#332719]">#03</span>
+            <span class="text-2xl">💡</span>
+          </div>
+          <h4 class="font-black text-xl text-[#332719]">挑戰傳統教育</h4>
+          <p class="font-poster text-xs font-bold text-[#E98B32] tracking-wider mb-3">CHALLENGING THE SYSTEM</p>
+          <p class="text-sm sm:text-base text-[#332719]/90 leading-relaxed">藍丘在課堂上質疑死記硬背的定義，用創意拆解機械原理，並用一句「Aal Izz Well」安撫恐懼，徹底顛覆校園的填鴨風氣。</p>
+        </div>
+
+        <div class="bg-[#FFF5D8] border-3 border-[#332719] rounded-2xl p-6 shadow-[6px_6px_0_#332719] hover:-translate-y-1 transition-transform">
+          <div class="flex items-center justify-between mb-3">
+            <span class="font-poster font-black text-2xl bg-[#F5D85E] px-3 py-0.5 rounded-xl border-2 border-[#332719]">#04</span>
+            <span class="text-2xl">🧭</span>
+          </div>
+          <h4 class="font-black text-xl text-[#332719]">面對人生抉擇</h4>
+          <p class="font-poster text-xs font-bold text-[#E98B32] tracking-wider mb-3">CROSSROADS OF LIFE</p>
+          <p class="text-sm sm:text-base text-[#332719]/90 leading-relaxed">在友情、愛情與家庭期望的激烈碰撞下，三人經歷了差點被退學的危機與生死考驗，終於鼓起勇氣誠實面對內心真正的渴望。</p>
+        </div>
+
+        <div class="bg-[#FFF5D8] border-3 border-[#332719] rounded-2xl p-6 shadow-[6px_6px_0_#332719] hover:-translate-y-1 transition-transform">
+          <div class="flex items-center justify-between mb-3">
+            <span class="font-poster font-black text-2xl bg-[#F5D85E] px-3 py-0.5 rounded-xl border-2 border-[#332719]">#05</span>
+            <span class="text-2xl">🚗</span>
+          </div>
+          <h4 class="font-black text-xl text-[#332719]">多年後的尋找之旅</h4>
+          <p class="font-poster text-xs font-bold text-[#E98B32] tracking-wider mb-3">THE ROAD TRIP YEARS LATER</p>
+          <p class="text-sm sm:text-base text-[#332719]/90 leading-relaxed">畢業十年後，一通來自「死對頭」查圖爾的電話，讓法罕與拉加立刻放下手邊一切，踏上橫越印度的公路之旅尋找失聯已久的藍丘。</p>
+        </div>
+
+        <div class="bg-[#FFF5D8] border-3 border-[#332719] rounded-2xl p-6 shadow-[6px_6px_0_#332719] hover:-translate-y-1 transition-transform flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-poster font-black text-2xl bg-[#F5D85E] px-3 py-0.5 rounded-xl border-2 border-[#332719]">#06</span>
+              <span class="text-2xl">🏔️</span>
+            </div>
+            <h4 class="font-black text-xl text-[#332719]">重新相遇</h4>
+            <p class="font-poster text-xs font-bold text-[#E98B32] tracking-wider mb-3">A JOYFUL REUNION</p>
+            <p class="text-sm sm:text-base text-[#332719]/90 leading-relaxed">在拉達克壯麗的班公錯湖畔，所有關於藍丘真實身分與夢想的謎團終於揭曉，三人迎來最動人的重逢。</p>
+          </div>
+          <div class="mt-4 pt-3 border-t-2 border-dashed border-[#332719]/30">
+            <button id="unlock-spoiler-card-btn" type="button" class="w-full py-2 px-3 rounded-xl bg-[#332719]/10 hover:bg-[#F5D85E] border border-dashed border-[#332719] text-xs font-bold transition-colors">
+              👁️ 點擊解鎖藍丘的真實身分結局
+            </button>
+            <div id="spoiler-secret-box" class="hidden bg-[#F5D85E]/60 p-3 rounded-xl border-2 border-[#332719] text-xs sm:text-sm font-medium leading-relaxed">
+              【劇透揭曉】原來當年在學院讀書的「藍丘」，真名為「丘特」（Chhote），他替富家少爺完成了學位後，自己跑到拉達克創辦了一所鼓勵動手實作與自由創造的科學學校，並成為擁有四百項專利的知名科學家「王蘇克·旺杜」（Phunsukh Wangdu）！
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       4. CAST | 主要演員介紹
+  ====================================================================== -->
+  <section id="cast" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 border-y-4 border-[#332719]" style="background-color: #F5D85E; background-image: radial-gradient(rgba(51, 39, 25, 0.14) 1.5px, transparent 1.5px); background-size: 24px 24px;">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
+        <span class="inline-block bg-[#332719] text-[#F5D85E] font-poster font-bold text-xs tracking-widest px-4 py-1 rounded-full">
+          CHAPTER 02 • THE ENSEMBLE
+        </span>
+        <h2 class="font-poster font-black text-4xl sm:text-6xl text-[#332719]">MEET THE CHARACTERS</h2>
+        <p class="font-poster font-bold text-lg sm:text-xl text-[#332719]/85">THREE FRIENDS, THREE DIFFERENT DREAMS.</p>
+        <p class="text-xs sm:text-sm font-medium text-[#332719]/75">點擊任一角色卡片查看完整人物檔案與經典台詞</p>
+      </div>
+
+      <!-- Character Grid Populated via JS -->
+      <div id="cast-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+    </div>
+  </section>
+
+  <!-- Character Detail Modal -->
+  <div id="character-modal" class="hidden fixed inset-0 z-50 bg-[#332719]/75 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div id="character-modal-content" class="bg-[#FFF5D8] border-4 border-[#332719] rounded-3xl max-w-2xl w-full overflow-hidden shadow-[12px_12px_0_#F5D85E] relative">
+      <button id="close-character-modal" type="button" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-[#FFF5D8] border-3 border-[#332719] flex items-center justify-center shadow-[3px_3px_0_#332719] hover:bg-[#E98B32] hover:text-[#FFF5D8] font-bold" aria-label="關閉視窗">
+        ✕
+      </button>
+      <div class="grid grid-cols-1 md:grid-cols-12">
+        <div id="modal-char-art" class="md:col-span-5 h-64 md:h-auto border-b-4 md:border-b-0 md:border-r-4 border-[#332719] flex items-center justify-center"></div>
+        <div class="md:col-span-7 p-6 sm:p-8 space-y-4">
+          <div>
+            <span id="modal-char-actor" class="inline-block bg-[#332719] text-[#F5D85E] text-xs font-poster font-bold px-3 py-1 rounded-full mb-2"></span>
+            <h3 id="modal-char-zh" class="font-black text-3xl text-[#332719]"></h3>
+            <p id="modal-char-en" class="font-poster font-bold text-sm text-[#E98B32]"></p>
+          </div>
+          <p id="modal-char-bio" class="text-sm sm:text-base leading-relaxed text-[#332719]/90"></p>
+          <div class="bg-[#F5D85E]/50 border-2 border-[#332719] rounded-2xl p-4 space-y-1">
+            <p id="modal-char-quote-en" class="font-hand text-xl font-bold text-[#332719]"></p>
+            <p id="modal-char-quote-zh" class="text-sm font-bold text-[#332719]/85"></p>
+          </div>
+          <div class="pt-2 border-t-2 border-dashed border-[#332719]/25 flex items-center justify-between">
+            <button id="modal-cheer-btn" type="button" class="px-4 py-2 rounded-xl bg-[#E98B32] hover:bg-[#332719] text-[#FFF5D8] font-poster font-bold text-xs border-2 border-[#332719] shadow-[3px_3px_0_#332719] transition-colors">
+              ♥ 為角色應援打氣！
+            </button>
+            <span id="modal-cheer-count" class="font-poster font-bold text-sm text-[#332719]">👏 0 掌聲</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       5. GALLERY | 電影圖庫
+  ====================================================================== -->
+  <section id="gallery" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
+      <span class="inline-block bg-[#79A947] text-[#FFF5D8] font-poster font-bold text-xs tracking-widest px-4 py-1 rounded-full border-2 border-[#332719] shadow-[2px_2px_0_#332719]">
+        CHAPTER 03 • VISUAL ARCHIVE
+      </span>
+      <h2 class="font-poster font-black text-4xl sm:text-6xl text-[#332719]">MOVIE GALLERY</h2>
+      <p class="font-poster font-bold text-lg sm:text-xl text-[#E98B32]">MEMORIES NEVER FADE.</p>
+      <p class="text-xs sm:text-sm text-[#332719]/75">首張為《3 IDIOTS》官方電影海報，其餘為致敬經典橋段之概念插畫；點擊任意卡片可開啟全螢幕燈箱並使用左右方向鍵切換。</p>
+    </div>
+
+    <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6"></div>
+  </section>
+
+  <!-- Gallery Lightbox -->
+  <div id="gallery-lightbox" class="hidden fixed inset-0 z-50 bg-[#332719]/90 backdrop-blur-md flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div id="lightbox-box" class="max-w-4xl w-full bg-[#FFF5D8] border-4 border-[#F5D85E] rounded-3xl overflow-hidden shadow-2xl relative">
+      <div class="flex items-center justify-between px-5 py-3 bg-[#332719] text-[#FFF5D8]">
+        <span id="lightbox-counter" class="font-poster font-bold text-sm"></span>
+        <button id="close-lightbox" type="button" class="px-2.5 py-1 rounded-lg bg-[#E98B32] text-[#FFF5D8] font-bold" aria-label="關閉燈箱">✕</button>
+      </div>
+      <div id="lightbox-stage" class="relative aspect-video flex items-center justify-center overflow-hidden">
+        <div id="lightbox-media" class="w-full h-full flex items-center justify-center"></div>
+        <button id="lightbox-prev" type="button" class="absolute left-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#FFF5D8] border-3 border-[#332719] flex items-center justify-center shadow-[3px_3px_0_#332719] hover:bg-[#F5D85E] font-black text-lg" aria-label="上一張">‹</button>
+        <button id="lightbox-next" type="button" class="absolute right-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#FFF5D8] border-3 border-[#332719] flex items-center justify-center shadow-[3px_3px_0_#332719] hover:bg-[#F5D85E] font-black text-lg" aria-label="下一張">›</button>
+      </div>
+      <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h4 id="lightbox-title" class="font-black text-xl text-[#332719]"></h4>
+          <p id="lightbox-caption" class="text-sm text-[#332719]/85 mt-1"></p>
+        </div>
+        <span class="text-xs font-bold text-[#332719]/60 shrink-0">鍵盤 ← / → 切換 • ESC 關閉</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       6. TRAILER | 電影官方預告片
+  ====================================================================== -->
+  <section id="trailer" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-[#332719] text-[#FFF5D8] border-y-4 border-[#332719]">
+    <div class="max-w-5xl mx-auto text-center space-y-8">
+      <div class="space-y-2">
+        <span class="inline-block bg-[#E98B32] text-[#FFF5D8] font-poster font-bold text-xs tracking-widest px-4 py-1 rounded-full">
+          CHAPTER 04 • CINEMA SCREENING
+        </span>
+        <h2 class="font-poster font-black text-4xl sm:text-6xl text-[#F5D85E]">OFFICIAL TRAILER</h2>
+        <p class="font-poster font-bold text-lg sm:text-xl text-[#79A947]">GET READY FOR THE JOURNEY.</p>
+      </div>
+
+      <div id="trailer-container" class="relative rounded-3xl border-4 border-[#F5D85E] shadow-[10px_10px_0_#E98B32] overflow-hidden bg-black aspect-video">
+        <div id="trailer-cover" role="button" tabindex="0" class="group cursor-pointer relative w-full h-full flex flex-col items-center justify-center p-6 bg-gradient-to-br from-[#F5D85E] via-[#E98B32] to-[#332719]">
+          <div class="relative z-10 flex flex-col items-center gap-4">
+            <div class="relative">
+              <span class="absolute inset-0 rounded-full bg-[#FFF5D8] animate-ping opacity-60"></span>
+              <div class="relative w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-[#FFF5D8] border-4 border-[#332719] flex items-center justify-center shadow-[6px_6px_0_#332719] group-hover:scale-110 transition-transform">
+                <span class="text-3xl sm:text-4xl text-[#E98B32] ml-1">▶</span>
+              </div>
+            </div>
+            <span class="bg-[#332719] text-[#F5D85E] font-poster font-bold px-5 py-2 rounded-full border-2 border-[#FFF5D8] text-sm sm:text-base shadow-lg">
+              CLICK TO PLAY OFFICIAL TRAILER (HD)
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <p class="font-hand text-2xl sm:text-3xl text-[#F5D85E] max-w-2xl mx-auto">
+        "A story that reminds us to follow our hearts, think differently, and believe that all is well."
+      </p>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       7. MOVIE INFO | 電影資訊票根
+  ====================================================================== -->
+  <section id="movie-info" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+    <div class="text-center mb-12 space-y-2">
+      <span class="inline-block bg-[#332719] text-[#F5D85E] font-poster font-bold text-xs tracking-widest px-4 py-1 rounded-full">
+        CHAPTER 05 • ARCHIVE DOSSIER
+      </span>
+      <h2 class="font-poster font-black text-4xl sm:text-6xl text-[#332719]">MOVIE INFORMATION</h2>
+    </div>
+
+    <div class="relative bg-[#FFF5D8] border-4 border-[#332719] rounded-3xl shadow-[12px_12px_0_#332719] overflow-hidden">
+      <div class="bg-[#E98B32] border-b-4 border-[#332719] px-6 sm:px-10 py-4 flex flex-wrap items-center justify-between gap-3 text-[#FFF5D8]">
+        <span class="font-poster font-black text-2xl sm:text-3xl tracking-wider">ADMIT ONE • 3 IDIOTS（三個傻瓜）</span>
+        <div class="flex items-center gap-2">
+          <span class="border-2 border-[#FFF5D8] px-3 py-0.5 rounded-lg font-poster font-bold text-xs uppercase rotate-2">APPROVED</span>
+          <span class="bg-[#332719] text-[#F5D85E] px-3 py-0.5 rounded-lg font-poster font-bold text-xs uppercase -rotate-2">ALL IS WELL</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12">
+        <!-- Left Dates -->
+        <div class="lg:col-span-5 p-6 sm:p-10 bg-[#F5D85E]/45 border-b-4 lg:border-b-0 lg:border-r-4 border-dashed border-[#332719] flex flex-col justify-between space-y-6">
+          <div>
+            <p class="text-xs font-poster font-bold uppercase tracking-widest text-[#332719]/70">RELEASE YEAR • 上映年份</p>
+            <p class="font-poster font-black text-6xl sm:text-7xl text-[#332719] leading-none mt-1">2009</p>
+          </div>
+
+          <div class="space-y-4">
+            <div class="bg-[#FFF5D8] border-3 border-[#332719] rounded-2xl p-4 shadow-[4px_4px_0_#332719]">
+              <p class="text-xs font-bold text-[#E98B32]">📅 印度上映日期 (INDIA RELEASE)</p>
+              <p class="font-poster font-black text-2xl sm:text-3xl text-[#332719] mt-1">2009 年 12 月 25 日</p>
+            </div>
+            <div class="bg-[#FFF5D8] border-3 border-[#332719] rounded-2xl p-4 shadow-[4px_4px_0_#332719]">
+              <p class="text-xs font-bold text-[#79A947]">📅 台灣上映日期 (TAIWAN RELEASE)</p>
+              <p class="font-poster font-black text-2xl sm:text-3xl text-[#332719] mt-1">2010 年 12 月 17 日</p>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between pt-2">
+            <div class="w-24 h-24 rounded-full border-4 border-[#332719]/60 flex flex-col items-center justify-center text-center -rotate-12 font-poster font-bold text-[10px] leading-tight text-[#332719]/75">
+              <span>VINOD CHOPRA</span>
+              <span class="text-xs font-black">FILMS</span>
+              <span>MUMBAI • INDIA</span>
+            </div>
+            <div class="text-right text-xs font-bold space-y-1">
+              <p>國家：印度 (India)</p>
+              <p>語言：印地語 (Hindi)</p>
+              <p>類型：喜劇、劇情、勵志</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Production Credits -->
+        <div class="lg:col-span-7 p-6 sm:p-10 space-y-5">
+          <h3 class="font-poster font-black text-2xl text-[#332719] border-b-2 border-[#332719] pb-2">
+            PRODUCTION CREDITS • 製作團隊與主演陣容
+          </h3>
+
+          <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4 text-sm sm:text-base">
+            <div class="bg-[#FFF5D8] p-3 rounded-xl border-2 border-[#332719]/20">
+              <dt class="text-xs font-bold text-[#E98B32] uppercase">電影名稱</dt>
+              <dd class="font-black text-lg mt-0.5">3 Idiots（三個傻瓜）</dd>
+            </div>
+            <div class="bg-[#FFF5D8] p-3 rounded-xl border-2 border-[#332719]/20">
+              <dt class="text-xs font-bold text-[#E98B32] uppercase">導演 DIRECTOR</dt>
+              <dd class="font-bold text-base mt-0.5">Rajkumar Hirani</dd>
+            </div>
+            <div class="bg-[#FFF5D8] p-3 rounded-xl border-2 border-[#332719]/20">
+              <dt class="text-xs font-bold text-[#E98B32] uppercase">製片 PRODUCER</dt>
+              <dd class="font-bold text-base mt-0.5">Vidhu Vinod Chopra</dd>
+            </div>
+            <div class="bg-[#FFF5D8] p-3 rounded-xl border-2 border-[#332719]/20">
+              <dt class="text-xs font-bold text-[#E98B32] uppercase">音樂 MUSIC</dt>
+              <dd class="font-bold text-base mt-0.5">Shantanu Moitra</dd>
+            </div>
+            <div class="sm:col-span-2 bg-[#FFF5D8] p-3 rounded-xl border-2 border-[#332719]/20">
+              <dt class="text-xs font-bold text-[#E98B32] uppercase">編劇 SCREENPLAY</dt>
+              <dd class="font-bold text-base mt-0.5">Rajkumar Hirani、Abhijat Joshi</dd>
+            </div>
+            <div class="sm:col-span-2 bg-[#F5D85E]/35 p-4 rounded-xl border-2 border-[#332719]">
+              <dt class="text-xs font-bold text-[#332719] uppercase mb-1">主要演員 STARRING</dt>
+              <dd class="font-black text-base sm:text-lg text-[#332719]">
+                Aamir Khan、R. Madhavan、Sharman Joshi、Kareena Kapoor、Boman Irani
+              </dd>
+            </div>
+          </dl>
+
+          <div class="pt-4 flex items-center justify-between border-t-2 border-dashed border-[#332719]/30">
+            <div class="flex items-center gap-1 h-8" aria-hidden="true">
+              <span class="bg-[#332719] h-full w-1.5 inline-block"></span>
+              <span class="bg-[#332719] h-full w-0.5 inline-block"></span>
+              <span class="bg-[#332719] h-full w-2 inline-block"></span>
+              <span class="bg-[#332719] h-full w-1 inline-block"></span>
+              <span class="bg-[#332719] h-full w-0.5 inline-block"></span>
+              <span class="bg-[#332719] h-full w-1.5 inline-block"></span>
+              <span class="bg-[#332719] h-full w-2 inline-block"></span>
+              <span class="bg-[#332719] h-full w-1 inline-block"></span>
+              <span class="bg-[#332719] h-full w-1.5 inline-block"></span>
+              <span class="bg-[#332719] h-full w-0.5 inline-block"></span>
+            </div>
+            <span class="font-poster font-bold text-xs tracking-widest text-[#332719]/75">NO. 2009-1225-ICE</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       8. INTERACTIVE SLOGAN SECTION | 經典標語互動區
+  ====================================================================== -->
+  <section class="relative py-24 sm:py-32 px-4 sm:px-6 lg:px-8 border-t-4 border-[#332719] overflow-hidden" style="background-color: #F5D85E; background-image: repeating-linear-gradient(to bottom, transparent 0px, transparent 35px, rgba(51, 39, 25, 0.08) 36px);">
+    <div id="confetti-layer" class="absolute inset-0 pointer-events-none overflow-hidden z-20" aria-hidden="true"></div>
+
+    <div class="relative z-10 max-w-4xl mx-auto text-center space-y-6">
+      <div id="all-is-well-heading" class="space-y-2">
+        <h2 class="font-poster font-black text-6xl sm:text-8xl md:text-9xl text-[#332719] tracking-tight drop-shadow-[5px_5px_0_#FFF5D8]">
+          ALL IS WELL.
+        </h2>
+        <p class="font-black text-2xl sm:text-4xl text-[#332719]">一切都會好起來的。</p>
+      </div>
+
+      <p class="text-base sm:text-lg font-medium text-[#332719]/85 max-w-xl mx-auto">
+        當生活充滿壓力與迷惘時，把手放在胸口輕拍，給自己一點勇氣：
+      </p>
+
+      <div class="pt-2">
+        <button id="believe-btn" type="button" class="px-8 py-4 bg-[#332719] text-[#F5D85E] font-poster font-black text-xl sm:text-2xl rounded-2xl border-4 border-[#332719] shadow-[6px_6px_0_#FFF5D8] hover:-translate-y-1 hover:bg-[#E98B32] hover:text-[#FFF5D8] transition-all flex items-center gap-3 mx-auto">
+          <span>✨ BELIEVE IN YOURSELF</span>
+        </button>
+      </div>
+
+      <!-- Revealed Quote Box -->
+      <div id="wisdom-box" class="hidden mt-8 bg-[#FFF5D8] border-4 border-[#332719] rounded-3xl p-6 sm:p-8 max-w-2xl mx-auto shadow-[8px_8px_0_#332719]">
+        <span id="wisdom-badge" class="inline-block text-[11px] font-poster font-bold bg-[#E98B32] text-[#FFF5D8] px-3 py-0.5 rounded-full mb-2"></span>
+        <p id="wisdom-zh" class="font-black text-2xl sm:text-3xl text-[#332719]">「追求卓越，成功就會追著你跑。」</p>
+        <p id="wisdom-en" class="font-hand text-2xl font-bold text-[#E98B32] mt-2">Chase excellence, and success will follow!</p>
+      </div>
+
+      <!-- Dream Pledge Stamp Card -->
+      <div class="mt-12 max-w-xl mx-auto bg-[#FFF5D8] border-4 border-[#332719] rounded-3xl p-6 sm:p-7 shadow-[8px_8px_0_#332719] text-left">
+        <div class="flex items-center justify-between border-b-2 border-dashed border-[#332719]/30 pb-3 mb-4">
+          <div>
+            <span class="text-[11px] font-poster font-bold uppercase tracking-widest text-[#E98B32]">ICE CAMPUS • DREAM PLEDGE CARD</span>
+            <h3 class="font-black text-xl text-[#332719]">寫下你真正想追尋的夢想</h3>
+          </div>
+          <span class="font-hand text-xl font-bold bg-[#F5D85E] px-3 py-0.5 rounded-xl border-2 border-[#332719] -rotate-3">No Fear!</span>
+        </div>
+
+        <form id="dream-form" class="flex flex-col sm:flex-row gap-3">
+          <input id="dream-input" type="text" maxlength="40" placeholder="例如：成為野生動物攝影師、環遊世界、做自己熱愛的事..." class="flex-1 px-4 py-3 rounded-xl bg-white border-3 border-[#332719] text-sm sm:text-base font-medium text-[#332719] focus:outline-none focus:ring-2 focus:ring-[#E98B32]" />
+          <button type="submit" class="px-5 py-3 rounded-xl bg-[#79A947] hover:bg-[#332719] text-[#FFF5D8] font-poster font-bold text-sm border-3 border-[#332719] shadow-[3px_3px_0_#332719] transition-colors shrink-0">
+            ✔ 蓋上藍丘印章
+          </button>
+        </form>
+
+        <div id="dream-result" class="hidden mt-4 p-4 rounded-2xl bg-[#F5D85E]/55 border-2 border-[#332719] flex items-center justify-between gap-3">
+          <div>
+            <p class="text-xs font-bold text-[#332719]/70">MY EXCELLENCE PLEDGE：</p>
+            <p id="dream-result-text" class="font-black text-lg text-[#332719]"></p>
+          </div>
+          <div class="shrink-0 w-16 h-16 rounded-full border-3 border-[#D94E34] text-[#D94E34] flex flex-col items-center justify-center text-center font-poster font-black text-[9px] leading-tight rotate-12 bg-[#FFF5D8]">
+            <span>RANCHO</span>
+            <span class="text-[11px]">APPROVED</span>
+            <span>100%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Floating Pocket "Aal Izz Well" Comfort Button -->
+  <div class="fixed bottom-5 right-5 z-40">
+    <button id="pocket-heart-btn" type="button" class="group flex items-center gap-2.5 bg-[#FFF5D8] hover:bg-[#F5D85E] text-[#332719] border-3 border-[#332719] rounded-full px-4 py-2.5 shadow-[4px_4px_0_#332719] transition-colors" aria-label="輕拍胸口說聲 Aal Izz Well">
+      <span id="pocket-heart-icon" class="text-xl text-[#EF4444]">♥</span>
+      <div class="text-left leading-tight">
+        <span class="block font-poster font-black text-xs tracking-wide">AAL IZZ WELL</span>
+        <span id="pocket-heart-label" class="block text-[10px] font-bold text-[#332719]/75">點我輕拍胸口</span>
+      </div>
+    </button>
+  </div>
+
+  <!-- =====================================================================
+       9. FOOTER
+  ====================================================================== -->
+  <footer class="bg-[#332719] text-[#FFF5D8] pt-16 pb-12 px-4 sm:px-6 lg:px-8 border-t-4 border-[#332719]">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b-2 border-[#FFF5D8]/20">
+        <div class="md:col-span-5 space-y-4">
+          <div class="inline-block bg-[#F5D85E] text-[#332719] px-4 py-1.5 rounded-xl font-poster font-black text-3xl">3 IDIOTS</div>
+          <p class="font-poster font-bold text-lg text-[#F5D85E]">ALL IS WELL. FOLLOW YOUR DREAMS.</p>
+          <p class="text-sm text-[#FFF5D8]/80 leading-relaxed">
+            A FILM THAT REMINDS US TO THINK DIFFERENTLY.<br />
+            獻給每一位在追夢路上勇敢前行的你。
+          </p>
+        </div>
+
+        <div class="md:col-span-4 space-y-3">
+          <h3 class="font-poster font-bold text-sm tracking-widest text-[#E98B32] uppercase">NAVIGATION • 網站導覽</h3>
+          <ul class="grid grid-cols-2 gap-2 text-sm">
+            <li><a href="#home" class="hover:text-[#F5D85E]">→ HOME (首頁)</a></li>
+            <li><a href="#story" class="hover:text-[#F5D85E]">→ STORY (劇情)</a></li>
+            <li><a href="#cast" class="hover:text-[#F5D85E]">→ CAST (演員)</a></li>
+            <li><a href="#gallery" class="hover:text-[#F5D85E]">→ GALLERY (圖庫)</a></li>
+            <li><a href="#trailer" class="hover:text-[#F5D85E]">→ TRAILER (預告)</a></li>
+            <li><a href="#movie-info" class="hover:text-[#F5D85E]">→ MOVIE INFO (資訊)</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-3 flex flex-col justify-between items-start md:items-end space-y-4">
+          <a href="#home" class="px-5 py-3 bg-[#F5D85E] text-[#332719] font-poster font-bold text-sm rounded-2xl border-2 border-[#FFF5D8] shadow-[4px_4px_0_#E98B32] hover:-translate-y-1 transition-transform">
+            ↑ BACK TO TOP 回到首頁
+          </a>
+          <div class="text-xs text-[#FFF5D8]/70 md:text-right space-y-1">
+            <p>官方製作資訊來源：Vinod Chopra Films</p>
+            <p>官方預告片來源：YouTube 官方頻道</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#FFF5D8]/65">
+        <p>© 2009 Vinod Chopra Films —《3 Idiots（三個傻瓜）》電影介紹與互動致敬網站。</p>
+        <p>視覺素材聲明：本網站之角色與場景插畫為原創致敬概念佔位圖，版權歸原電影製作公司所有。</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       INTERACTIVE VANILLA JAVASCRIPT ENGINE
+  ====================================================================== -->
+  <script>
+    (function () {
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Gentle WebAudio Triad Chime
+      function playWarmChime() {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          [523.25, 659.25, 783.99].forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.08);
+            gain.gain.setValueAtTime(0.08, ctx.currentTime + i * 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + i * 0.08 + 0.45);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(ctx.currentTime + i * 0.08);
+            osc.stop(ctx.currentTime + i * 0.08 + 0.46);
+          });
+        } catch (e) {}
+      }
+
+      // 1. Navbar Scroll Spy & Progress Bar
+      const navbar = document.getElementById('navbar');
+      const scrollProgress = document.getElementById('scroll-progress');
+      const navLinks = document.querySelectorAll('.nav-link');
+      const sectionIds = ['home', 'story', 'cast', 'gallery', 'trailer', 'movie-info'];
+
+      window.addEventListener('scroll', () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        scrollProgress.style.width = pct + '%';
+
+        if (scrollTop > 40) {
+          navbar.classList.add('bg-[#FFF5D8]/95', 'backdrop-blur-md', 'border-b-4', 'border-[#332719]', 'shadow-[0_4px_0_#332719]', 'py-2.5');
+          navbar.classList.remove('bg-transparent', 'py-4');
+        } else {
+          navbar.classList.remove('bg-[#FFF5D8]/95', 'backdrop-blur-md', 'border-b-4', 'border-[#332719]', 'shadow-[0_4px_0_#332719]', 'py-2.5');
+          navbar.classList.add('bg-transparent', 'py-4');
+        }
+
+        let currentId = 'home';
+        let minDiff = Infinity;
+        sectionIds.forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) {
+            const diff = Math.abs(el.getBoundingClientRect().top - 140);
+            if (diff < minDiff) {
+              minDiff = diff;
+              currentId = id;
+            }
+          }
+        });
+
+        navLinks.forEach((link) => {
+          if (link.dataset.nav === currentId) {
+            link.classList.add('bg-[#332719]', 'text-[#F5D85E]', 'shadow-[2px_2px_0_#E98B32]');
+            link.classList.remove('text-[#332719]', 'hover:bg-[#F5D85E]/60');
+          } else {
+            link.classList.remove('bg-[#332719]', 'text-[#F5D85E]', 'shadow-[2px_2px_0_#E98B32]');
+            link.classList.add('text-[#332719]', 'hover:bg-[#F5D85E]/60');
+          }
+        });
+      }, { passive: true });
+
+      // Mobile Menu Toggle
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconMenu = document.getElementById('icon-menu');
+      const iconClose = document.getElementById('icon-close');
+
+      mobileMenuBtn.addEventListener('click', () => {
+        const isOpen = !mobileMenu.classList.contains('hidden');
+        mobileMenu.classList.toggle('hidden');
+        iconMenu.classList.toggle('hidden');
+        iconClose.classList.toggle('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', String(!isOpen));
+      });
+
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          iconMenu.classList.remove('hidden');
+          iconClose.classList.add('hidden');
+        });
+      });
+
+      // 2. Hero Parallax, Custom Cursor & Poster Upload
+      const heroDoodles = document.getElementById('hero-doodles');
+      const heroPosterCard = document.getElementById('hero-poster-card');
+      const customCursor = document.getElementById('custom-cursor');
+
+      if (!prefersReducedMotion) {
+        window.addEventListener('mousemove', (e) => {
+          const normX = (e.clientX / window.innerWidth - 0.5) * 2;
+          const normY = (e.clientY / window.innerHeight - 0.5) * 2;
+          if (heroDoodles) {
+            heroDoodles.style.transform = `translate3d(${normX * -16}px, ${normY * -16}px, 0)`;
+          }
+          if (heroPosterCard) {
+            heroPosterCard.style.transform = `perspective(1000px) rotateY(${normX * 6}deg) rotateX(${normY * -6}deg) translate3d(${normX * 10}px, ${normY * 10}px, 0)`;
+          }
+          if (customCursor) {
+            customCursor.style.left = e.clientX + 'px';
+            customCursor.style.top = e.clientY + 'px';
+            const isInteractive = e.target && e.target.closest('button, a, [role="button"]');
+            customCursor.style.transform = `translate(-50%, -50%) scale(${isInteractive ? 1.55 : 1})`;
+          }
+        }, { passive: true });
+      }
+
+      // Poster Image Fallback & Local Upload
+      const heroPosterImg = document.getElementById('hero-poster-img');
+      const heroPosterFallback = document.getElementById('hero-poster-fallback');
+      const posterUploadInput = document.getElementById('poster-upload-input');
+      const changePosterBtn = document.getElementById('change-poster-btn');
+      let currentPosterUrl = 'CEEVM91bhNX2GxCZsQuz764JPgp_2.jpg';
+      let posterFailed = false;
+
+      heroPosterImg.addEventListener('error', () => {
+        posterFailed = true;
+        heroPosterImg.classList.add('hidden');
+        heroPosterFallback.classList.remove('hidden');
+        renderGallery();
+      });
+
+      changePosterBtn.addEventListener('click', () => posterUploadInput.click());
+      posterUploadInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          if (typeof reader.result === 'string') {
+            currentPosterUrl = reader.result;
+            posterFailed = false;
+            heroPosterImg.src = currentPosterUrl;
+            heroPosterImg.classList.remove('hidden');
+            heroPosterFallback.classList.add('hidden');
+            renderGallery();
+          }
+        };
+        reader.readAsDataURL(file);
+      });
+
+      // Paper Airplane Launcher
+      const launchPlaneBtn = document.getElementById('launch-plane-btn');
+      const airplaneLayer = document.getElementById('airplane-layer');
+      launchPlaneBtn.addEventListener('click', () => {
+        playWarmChime();
+        const plane = document.createElement('div');
+        plane.textContent = '✈️';
+        plane.className = 'absolute left-0 text-4xl sm:text-5xl paper-plane-fly';
+        plane.style.top = (Math.floor(Math.random() * 45) + 20) + 'vh';
+        airplaneLayer.appendChild(plane);
+        setTimeout(() => plane.remove(), 2300);
+      });
+
+      // 3. Story Spoiler Toggle & Classroom Quiz
+      let spoilerVisible = false;
+      const toggleSpoilerBtn = document.getElementById('toggle-spoiler-btn');
+      const spoilerStatusText = document.getElementById('spoiler-status-text');
+      const unlockSpoilerCardBtn = document.getElementById('unlock-spoiler-card-btn');
+      const spoilerSecretBox = document.getElementById('spoiler-secret-box');
+
+      function updateSpoilerUI() {
+        if (spoilerVisible) {
+          toggleSpoilerBtn.textContent = '隱藏結局劇透';
+          toggleSpoilerBtn.classList.remove('bg-[#79A947]');
+          toggleSpoilerBtn.classList.add('bg-[#E98B32]');
+          spoilerStatusText.textContent = '已顯示最終重逢秘密（見時間軸第 6 步）';
+          unlockSpoilerCardBtn.classList.add('hidden');
+          spoilerSecretBox.classList.remove('hidden');
+        } else {
+          toggleSpoilerBtn.textContent = 'SPOILER 顯示結局';
+          toggleSpoilerBtn.classList.add('bg-[#79A947]');
+          toggleSpoilerBtn.classList.remove('bg-[#E98B32]');
+          spoilerStatusText.textContent = '重要結局已隱藏，點擊右側按鈕解鎖';
+          unlockSpoilerCardBtn.classList.remove('hidden');
+          spoilerSecretBox.classList.add('hidden');
+        }
+      }
+
+      toggleSpoilerBtn.addEventListener('click', () => {
+        spoilerVisible = !spoilerVisible;
+        updateSpoilerUI();
+      });
+      unlockSpoilerCardBtn.addEventListener('click', () => {
+        spoilerVisible = true;
+        updateSpoilerUI();
+      });
+
+      // Classroom Quiz
+      const quizOptions = document.querySelectorAll('.quiz-option');
+      const quizResetBtn = document.getElementById('quiz-reset-btn');
+      const quizFeedback = document.getElementById('quiz-feedback');
+      const quizFeedbackIcon = document.getElementById('quiz-feedback-icon');
+      const quizFeedbackTitle = document.getElementById('quiz-feedback-title');
+      const quizFeedbackSub = document.getElementById('quiz-feedback-sub');
+
+      quizOptions.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const choice = btn.dataset.quiz;
+          playWarmChime();
+          quizResetBtn.classList.remove('hidden');
+          quizFeedback.classList.remove('hidden');
+
+          quizOptions.forEach((b) => {
+            b.classList.remove('bg-[#A78BFA]', 'bg-[#79A947]', 'text-[#FFF5D8]');
+            b.classList.add('bg-[#FFF5D8]');
+          });
+
+          if (choice === 'rancho') {
+            btn.classList.remove('bg-[#FFF5D8]');
+            btn.classList.add('bg-[#79A947]', 'text-[#FFF5D8]');
+            quizFeedbackIcon.textContent = '💡';
+            quizFeedbackTitle.textContent = '藍丘式回答！你懂得真正理解原理，而不是當一隻只會背書的馬戲團獅子！';
+            quizFeedbackSub.textContent = 'Rancho：「死背書能讓你通過考試，但理解知識才能改變世界。」';
+          } else {
+            btn.classList.remove('bg-[#FFF5D8]');
+            btn.classList.add('bg-[#A78BFA]');
+            quizFeedbackIcon.textContent = '📚';
+            quizFeedbackTitle.textContent = '查圖爾式滿分背誦！教授給了你高分，但別忘了思考背後的真正意義喔！';
+            quizFeedbackSub.textContent = 'Chatur：「背得一字不漏，這就是成功的秘訣！（雖然不知道在講什麼）」';
+          }
+        });
+      });
+
+      quizResetBtn.addEventListener('click', () => {
+        quizResetBtn.classList.add('hidden');
+        quizFeedback.classList.add('hidden');
+        quizOptions.forEach((b) => {
+          b.classList.remove('bg-[#A78B32]', 'bg-[#A78BFA]', 'bg-[#79A947]', 'text-[#FFF5D8]');
+          b.classList.add('bg-[#FFF5D8]');
+        });
+      });
+
+      // 4. Cast Characters Data & Modal
+      const CHARACTERS = [
+        {
+          id: 'rancho',
+          actor: 'AAMIR KHAN',
+          characterEn: 'Ranchhoddas Shamaldas Chanchad (Rancho)',
+          characterZh: '藍丘',
+          roleTag: 'THE FREE THINKER',
+          color: '#5BC0EB',
+          emoji: '💡',
+          shortDesc: '充滿好奇心與創造力的學生，不盲目追隨傳統，喜歡透過實際理解探索知識。',
+          fullBio: '藍丘視學習為純粹的快樂，而非換取高薪與頭銜的工具。他總能用幽默與巧思化解高壓環境的危機，鼓勵身邊的朋友追隨熱情，相信「追求卓越，成功就會追著你跑」。',
+          quoteEn: '"Chase excellence, success will follow, pants down!"',
+          quoteZh: '「追求卓越，成功就會追著你跑！」',
+          dream: '自由探索科學與教育革新',
+        },
+        {
+          id: 'farhan',
+          actor: 'R. MADHAVAN',
+          characterEn: 'Farhan Qureshi',
+          characterZh: '法罕',
+          roleTag: 'THE WILDLIFE PHOTOGRAPHER',
+          color: '#F26457',
+          emoji: '📷',
+          shortDesc: '熱愛攝影，卻因家庭期待而進入工程學院，在夢想與現實之間尋找自己的方向。',
+          fullBio: '從出生那一刻起，父親就替法罕決定了成為工程師的人生藍圖。雖然成績墊底，但他鏡頭下的野生動物充滿靈魂。在藍丘的鼓勵下，他終於鼓起勇氣向父親坦白自己的攝影夢。',
+          quoteEn: '"I wanted to become a wildlife photographer, Abba!"',
+          quoteZh: '「爸爸，我真正想成為的是一名野生動物攝影師！」',
+          dream: '背起相機走遍世界拍攝野生動物',
+        },
+        {
+          id: 'raju',
+          actor: 'SHARMAN JOSHI',
+          characterEn: 'Raju Rastogi',
+          characterZh: '拉加',
+          roleTag: 'THE COURAGEOUS SURVIVOR',
+          color: '#9BC53D',
+          emoji: '💍',
+          shortDesc: '出身經濟條件較弱的家庭，背負著改變命運的壓力，個性善良但缺乏自信。',
+          fullBio: '面對臥病在床的父親與等待嫁妝的姊姊，拉加總是把所有的護身符戒指戴在手上，活在對未來的極度恐懼中。經歷人生低谷後，他學會放下恐懼，以真誠與勇氣贏得尊嚴。',
+          quoteEn: '"Take both your legs, I will not give up my attitude!"',
+          quoteZh: '「斷了雙腿我也不要失去做人的骨氣！」',
+          dream: '放下恐懼、腳踏實地照顧家人',
+        },
+        {
+          id: 'pia',
+          actor: 'KAREENA KAPOOR',
+          characterEn: 'Pia Sahastrabuddhe',
+          characterZh: '皮雅',
+          roleTag: 'THE COMPASSIONATE DOCTOR',
+          color: '#F5D85E',
+          emoji: '🩺',
+          shortDesc: '醫學生，性格獨立且富有同理心，與藍丘有著重要的情感連結。',
+          fullBio: '身為嚴厲校長「病毒」的小女兒，皮雅擁有溫暖而獨立的靈魂。起初她對藍丘充滿誤解，但在見識到藍丘對生命的真誠與幽默後，兩人發展出跨越距離與時間的深厚羈絆。',
+          quoteEn: '"Why do you always think differently from the rest of the world?"',
+          quoteZh: '「為什麼你的想法總是跟全世界不一樣？」',
+          dream: '成為溫暖且能真正救人的好醫生',
+        },
+        {
+          id: 'virus',
+          actor: 'BOMAN IRANI',
+          characterEn: 'Viru Sahastrabuddhe (Virus)',
+          characterZh: '維魯校長',
+          roleTag: 'THE STRICT DIRECTOR',
+          color: '#E98B32',
+          emoji: '🖋️',
+          shortDesc: '嚴格且重視成績的學院主任，代表傳統教育制度與競爭壓力。',
+          fullBio: '外號「病毒（Virus）」的帝國理工學院院長，每天精準規劃每一分鐘，堅信「人生就是一場賽跑，跑不快就會被踩死」。然而在鐵血的外表下，他也逐步在藍丘的衝擊中反思教育的真諦。',
+          quoteEn: '"Life is a race... If you don\'t run fast, you will be like a broken anda!"',
+          quoteZh: '「人生就是一場賽跑，跑不快就會被踩碎！」',
+          dream: '打造全印度競爭力第一的頂尖名校',
+        },
+        {
+          id: 'chatur',
+          actor: 'OMI VAIDYA',
+          characterEn: 'Chatur Ramalingam',
+          characterZh: '查圖爾',
+          roleTag: 'THE ROTE-LEARNING RIVAL',
+          color: '#A78BFA',
+          emoji: '📚',
+          shortDesc: '非常重視成績與競爭，習慣以學業表現證明自己的能力。',
+          fullBio: '外號「無聲殺手（Silencer）」，奉行死記硬背的學習法則，連不理解的演講稿都能一字不漏背下來。他與藍丘定下十年之約，誓言用財富與地位證明自己的成功之道才是正確的。',
+          quoteEn: '"September 5th! Remember the date!"',
+          quoteZh: '「9月5日！給我記住這個日子！」',
+          dream: '登上企業巔峰、打敗藍丘證明自己',
+        },
+      ];
+
+      const cheerCounts = {};
+      let activeCharacter = null;
+
+      function getCharacterArtHTML(char) {
+        return `
+          <div class="w-full h-full flex flex-col items-center justify-center relative p-6" style="background-color: ${char.color};">
+            <div class="w-32 h-32 rounded-full bg-[#FFF5D8] border-4 border-[#332719] border-dashed flex items-center justify-center text-6xl shadow-[4px_4px_0_#332719]">
+              ${char.emoji}
+            </div>
+            <span class="mt-3 bg-[#FFF5D8] border-2 border-[#332719] px-3 py-0.5 rounded-full font-poster font-bold text-xs text-[#332719]">
+              ${char.characterZh} • ${char.actor}
+            </span>
+          </div>
+        `;
+      }
+
+      const castGrid = document.getElementById('cast-grid');
+      CHARACTERS.forEach((char) => {
+        const card = document.createElement('div');
+        card.setAttribute('role', 'button');
+        card.setAttribute('tabindex', '0');
+        card.className = 'group cursor-pointer bg-[#FFF5D8] border-4 border-[#332719] rounded-3xl overflow-hidden shadow-[8px_8px_0_#332719] hover:-translate-y-2 hover:shadow-[12px_12px_0_#332719] transition-all flex flex-col';
+        card.innerHTML = `
+          <div class="relative h-56 overflow-hidden border-b-4 border-[#332719]">
+            <div class="w-full h-full transition-transform duration-500 group-hover:scale-105">
+              ${getCharacterArtHTML(char)}
+            </div>
+            <span class="absolute top-3 left-3 bg-[#332719] text-[#FFF5D8] text-[11px] font-poster font-bold px-3 py-1 rounded-full">${char.roleTag}</span>
+            <span class="absolute bottom-3 right-3 bg-[#FFF5D8] text-[#332719] border-2 border-[#332719] text-xs font-bold px-2.5 py-1 rounded-xl shadow-[2px_2px_0_#332719] group-hover:bg-[#E98B32] group-hover:text-[#FFF5D8] transition-colors">點擊詳情 +</span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+            <div>
+              <p class="font-poster font-bold text-sm text-[#E98B32] tracking-wider">${char.actor}</p>
+              <div class="flex items-baseline justify-between gap-2 mt-1">
+                <h3 class="font-black text-2xl text-[#332719]">${char.characterZh}</h3>
+                <span class="text-xs font-bold text-[#332719]/70 text-right">${char.characterEn}</span>
+              </div>
+              <p class="mt-3 text-sm sm:text-base text-[#332719]/90 leading-relaxed">${char.shortDesc}</p>
+            </div>
+            <div class="pt-3 border-t-2 border-dashed border-[#332719]/25 text-xs font-bold text-[#79A947]">
+              ★ 夢想：${char.dream}
+            </div>
+          </div>
+        `;
+        card.addEventListener('click', () => openCharacterModal(char));
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openCharacterModal(char);
+          }
+        });
+        castGrid.appendChild(card);
+      });
+
+      const characterModal = document.getElementById('character-modal');
+      const closeCharacterModalBtn = document.getElementById('close-character-modal');
+      const modalCheerBtn = document.getElementById('modal-cheer-btn');
+      const modalCheerCount = document.getElementById('modal-cheer-count');
+
+      function openCharacterModal(char) {
+        activeCharacter = char;
+        document.getElementById('modal-char-art').innerHTML = getCharacterArtHTML(char);
+        document.getElementById('modal-char-actor').textContent = char.actor;
+        document.getElementById('modal-char-zh').textContent = char.characterZh;
+        document.getElementById('modal-char-en').textContent = char.characterEn;
+        document.getElementById('modal-char-bio').textContent = char.fullBio;
+        document.getElementById('modal-char-quote-en').textContent = char.quoteEn;
+        document.getElementById('modal-char-quote-zh').textContent = char.quoteZh;
+        modalCheerBtn.textContent = `♥ 為 ${char.characterZh} 應援打氣！`;
+        modalCheerCount.textContent = `👏 ${cheerCounts[char.id] || 0} 掌聲`;
+        characterModal.classList.remove('hidden');
+      }
+
+      modalCheerBtn.addEventListener('click', () => {
+        if (!activeCharacter) return;
+        cheerCounts[activeCharacter.id] = (cheerCounts[activeCharacter.id] || 0) + 1;
+        modalCheerCount.textContent = `👏 ${cheerCounts[activeCharacter.id]} 掌聲`;
+        playWarmChime();
+      });
+
+      closeCharacterModalBtn.addEventListener('click', () => characterModal.classList.add('hidden'));
+      characterModal.addEventListener('click', (e) => {
+        if (e.target === characterModal) characterModal.classList.add('hidden');
+      });
+
+      // 5. Gallery & Lightbox
+      const GALLERY_ITEMS = [
+        {
+          titleEn: 'ICONIC POSTER TRIBUTE',
+          titleZh: '經典彩色座椅海報致敬',
+          caption: '三位摯友坐在紅藍綠造型椅上回眸一笑，象徵不被體制束縛的青春叛逆。',
+          tag: 'OFFICIAL POSTER',
+          aspect: 'md:col-span-2 md:row-span-2',
+          bg: 'from-[#F5D85E] via-[#F2C94C] to-[#E98B32]',
+          isPoster: true,
+          emoji: '🪑',
+        },
+        {
+          titleEn: 'ICE CAMPUS & HOSTEL LIFE',
+          titleZh: '帝國理工學院宿舍日常',
+          caption: '深夜的宿舍走廊與塗滿公式的黑板，見證了三人間最純粹的患難與共。',
+          tag: 'CONCEPT ART',
+          aspect: 'col-span-1',
+          bg: 'from-[#FFF5D8] to-[#F5D85E]',
+          emoji: '🏫',
+        },
+        {
+          titleEn: 'THE SPACE PEN LECTURE',
+          titleZh: '課堂上的太空筆之問',
+          caption: '「既然太空筆花了好幾百萬研發，為什麼不直接用鉛筆呢？」震撼全場的提問。',
+          tag: 'CONCEPT ART',
+          aspect: 'col-span-1',
+          bg: 'from-[#79A947] to-[#558B2F]',
+          emoji: '✏️',
+        },
+        {
+          titleEn: 'AAL IZZ WELL ON THE ROOFTOP',
+          titleZh: '天台夜談與心靈口訣',
+          caption: '把手放在胸口輕拍，告訴害怕的心臟：「Aal Izz Well（一切都會好起來的）」。',
+          tag: 'CONCEPT ART',
+          aspect: 'col-span-1',
+          bg: 'from-[#E98B32] to-[#D94E34]',
+          emoji: '🌙',
+        },
+        {
+          titleEn: 'PANGONG LAKE, LADAKH',
+          titleZh: '拉達克班公錯湖畔重逢',
+          caption: '湛藍湖水與雪山映照下的自由天地，多年尋找後的微笑重逢。',
+          tag: 'SCENERY TRIBUTE',
+          aspect: 'md:col-span-2',
+          bg: 'from-[#38BDF8] via-[#0284C7] to-[#1E3A8A]',
+          emoji: '🏔️',
+        },
+        {
+          titleEn: 'TEACHERS\' DAY SPEECH PRANK',
+          titleZh: '教師節演講的爆笑插曲',
+          caption: '死記硬背不求甚解的代價，成為影史上最令人捧腹的經典校園橋段。',
+          tag: 'CONCEPT ART',
+          aspect: 'col-span-1',
+          bg: 'from-[#FDE68A] to-[#F59E0B]',
+          emoji: '🎤',
+        },
+      ];
+
+      const galleryGrid = document.getElementById('gallery-grid');
+      const lightbox = document.getElementById('gallery-lightbox');
+      let currentLightboxIdx = 0;
+
+      function getGalleryMediaHTML(item, isLarge) {
+        if (item.isPoster && !posterFailed) {
+          return `<img src="${currentPosterUrl}" alt="3 IDIOTS 官方電影海報" loading="lazy" class="${isLarge ? 'max-h-[70vh] w-auto object-contain py-2' : 'w-full h-full object-cover object-center'}" />`;
+        }
+        return `
+          <div class="w-full h-full flex flex-col items-center justify-center p-6 text-center">
+            <span class="${isLarge ? 'text-7xl' : 'text-5xl'} mb-3">${item.emoji}</span>
+            <p class="font-poster font-black ${isLarge ? 'text-2xl' : 'text-lg'} text-[#332719] bg-[#FFF5D8]/90 px-4 py-1.5 rounded-2xl border-2 border-[#332719]">
+              ${item.titleEn}
+            </p>
+          </div>
+        `;
+      }
+
+      function renderGallery() {
+        galleryGrid.innerHTML = '';
+        GALLERY_ITEMS.forEach((item, idx) => {
+          const card = document.createElement('div');
+          card.setAttribute('role', 'button');
+          card.setAttribute('tabindex', '0');
+          card.className = `group cursor-pointer bg-[#FFF5D8] border-4 border-[#332719] rounded-3xl overflow-hidden shadow-[7px_7px_0_#332719] flex flex-col ${item.aspect}`;
+          card.innerHTML = `
+            <div class="relative flex-1 min-h-[240px] bg-gradient-to-br ${item.bg} overflow-hidden border-b-3 border-[#332719]">
+              <div class="w-full h-full transition-transform duration-500 group-hover:scale-105">
+                ${getGalleryMediaHTML(item, false)}
+              </div>
+              <span class="absolute top-3 left-3 bg-[#FFF5D8]/95 text-[#332719] border-2 border-[#332719] text-[10px] font-poster font-bold px-2.5 py-0.5 rounded-full shadow-[2px_2px_0_#332719]">
+                ${item.tag}
+              </span>
+            </div>
+            <div class="p-4 sm:p-5 bg-[#FFF5D8]">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-black text-lg text-[#332719]">${item.titleZh}</h3>
+                <span class="font-poster text-xs font-bold text-[#E98B32]">${item.titleEn}</span>
+              </div>
+              <p class="text-xs sm:text-sm text-[#332719]/85 mt-1.5 leading-relaxed">${item.caption}</p>
+            </div>
+          `;
+          card.addEventListener('click', () => openLightbox(idx));
+          galleryGrid.appendChild(card);
+        });
+      }
+
+      function openLightbox(idx) {
+        currentLightboxIdx = idx;
+        const item = GALLERY_ITEMS[idx];
+        document.getElementById('lightbox-counter').textContent = `${idx + 1} / ${GALLERY_ITEMS.length} — ${item.titleEn}`;
+        const stage = document.getElementById('lightbox-stage');
+        stage.className = `relative aspect-video bg-gradient-to-br ${item.bg} flex items-center justify-center overflow-hidden`;
+        document.getElementById('lightbox-media').innerHTML = getGalleryMediaHTML(item, true);
+        document.getElementById('lightbox-title').textContent = item.titleZh;
+        document.getElementById('lightbox-caption').textContent = item.caption;
+        lightbox.classList.remove('hidden');
+      }
+
+      document.getElementById('close-lightbox').addEventListener('click', () => lightbox.classList.add('hidden'));
+      document.getElementById('lightbox-prev').addEventListener('click', () => openLightbox((currentLightboxIdx - 1 + GALLERY_ITEMS.length) % GALLERY_ITEMS.length));
+      document.getElementById('lightbox-next').addEventListener('click', () => openLightbox((currentLightboxIdx + 1) % GALLERY_ITEMS.length));
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) lightbox.classList.add('hidden');
+      });
+
+      renderGallery();
+
+      // Keyboard ESC & Arrow Navigation
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          characterModal.classList.add('hidden');
+          lightbox.classList.add('hidden');
+        }
+        if (!lightbox.classList.contains('hidden')) {
+          if (e.key === 'ArrowRight') openLightbox((currentLightboxIdx + 1) % GALLERY_ITEMS.length);
+          if (e.key === 'ArrowLeft') openLightbox((currentLightboxIdx - 1 + GALLERY_ITEMS.length) % GALLERY_ITEMS.length);
+        }
+      });
+
+      // 6. Official YouTube Trailer Player
+      const trailerContainer = document.getElementById('trailer-container');
+      const trailerCover = document.getElementById('trailer-cover');
+      trailerCover.addEventListener('click', () => {
+        trailerContainer.innerHTML = `
+          <iframe class="w-full h-full" src="https://www.youtube.com/embed/xvszmNXdM4w?autoplay=1&rel=0" title="3 Idiots Official Trailer" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        `;
+      });
+
+      // 7. Interactive "ALL IS WELL" Celebration & Rancho Quotes
+      const RANCHO_QUOTES = [
+        { zh: '「追求卓越，成功就會追著你跑。」', en: 'Chase excellence, and success will follow!' },
+        { zh: '「別為了成功而讀書，要為了求知而讀書。」', en: "Don't study to be successful, study for self-efficiency." },
+        { zh: '「生命就像一場賽跑，但別忘了欣賞沿途的風景。」', en: 'Follow your passion, and your work becomes play.' },
+        { zh: '「把手放在胸口告訴自己：一切都會好起來的！」', en: 'Put your hand on your heart and say: Aal Izz Well!' },
+        { zh: '「害怕明天，就永遠無法好好活在今天。」', en: 'With fear of tomorrow, how can you live today?' },
+      ];
+      let quoteIndex = -1;
+      const believeBtn = document.getElementById('believe-btn');
+      const allIsWellHeading = document.getElementById('all-is-well-heading');
+      const wisdomBox = document.getElementById('wisdom-box');
+      const wisdomBadge = document.getElementById('wisdom-badge');
+      const wisdomZh = document.getElementById('wisdom-zh');
+      const wisdomEn = document.getElementById('wisdom-en');
+      const confettiLayer = document.getElementById('confetti-layer');
+
+      believeBtn.addEventListener('click', () => {
+        quoteIndex = (quoteIndex + 1) % RANCHO_QUOTES.length;
+        playWarmChime();
+
+        allIsWellHeading.classList.remove('animate-bounce-quote');
+        void allIsWellHeading.offsetWidth;
+        allIsWellHeading.classList.add('animate-bounce-quote');
+
+        wisdomBox.classList.remove('hidden');
+        wisdomBadge.textContent = `RANCHO WISDOM #${quoteIndex + 1} / ${RANCHO_QUOTES.length}（再點一次切換語錄）`;
+        wisdomZh.textContent = RANCHO_QUOTES[quoteIndex].zh;
+        wisdomEn.textContent = RANCHO_QUOTES[quoteIndex].en;
+
+        if (!prefersReducedMotion) {
+          const icons = ['★', '♥', '✨', '🎓'];
+          const colors = ['#E98B32', '#79A947', '#332719', '#EF4444', '#3B82F6'];
+          for (let i = 0; i < 24; i++) {
+            const p = document.createElement('span');
+            p.textContent = icons[i % icons.length];
+            p.className = 'absolute left-1/2 top-1/2 text-2xl font-bold transition-all duration-1000 ease-out';
+            p.style.color = colors[i % colors.length];
+            confettiLayer.appendChild(p);
+            const dx = (Math.random() - 0.5) * 520;
+            const dy = -(Math.random() * 240 + 60);
+            requestAnimationFrame(() => {
+              p.style.transform = `translate(${dx}px, ${dy}px) rotate(${Math.random() * 360}deg) scale(1.2)`;
+              p.style.opacity = '0';
+            });
+            setTimeout(() => p.remove(), 1050);
+          }
+        }
+      });
+
+      // Dream Pledge Stamp Card
+      const dreamForm = document.getElementById('dream-form');
+      const dreamInput = document.getElementById('dream-input');
+      const dreamResult = document.getElementById('dream-result');
+      const dreamResultText = document.getElementById('dream-result-text');
+
+      dreamForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const val = dreamInput.value.trim();
+        if (!val) return;
+        dreamResultText.textContent = `「${val}」`;
+        dreamResult.classList.remove('hidden');
+        playWarmChime();
+      });
+
+      // Floating Pocket Heart-Tap Widget
+      let heartCount = 0;
+      const pocketHeartBtn = document.getElementById('pocket-heart-btn');
+      const pocketHeartIcon = document.getElementById('pocket-heart-icon');
+      const pocketHeartLabel = document.getElementById('pocket-heart-label');
+
+      pocketHeartBtn.addEventListener('click', () => {
+        heartCount += 1;
+        playWarmChime();
+        pocketHeartLabel.textContent = `已安撫心臟 ${heartCount} 次 ♥`;
+        pocketHeartIcon.classList.remove('animate-heartbeat');
+        void pocketHeartIcon.offsetWidth;
+        pocketHeartIcon.classList.add('animate-heartbeat');
+      });
+    })();
+  </script>
+</body>
+</html>
